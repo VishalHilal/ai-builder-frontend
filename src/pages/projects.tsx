@@ -86,8 +86,8 @@ const Projects = () => {
 
   const togglePublish = async () => {
   try {
-    const { data } = await api.get(
-      `/api/user/publish-toggle/${projectId}`
+    const { data } = await api.patch(
+      `/api/user/publish/${projectId}`
     );
     toast.success(data.message);
     setProject(prev =>
@@ -95,6 +95,7 @@ const Projects = () => {
     );
   } catch (error: any) {
     toast.error(error?.response?.data?.message || error.message);
+    console.log("the publication error is:", error);
   }
 };
 
